@@ -2362,9 +2362,6 @@ main_node_npm() {
   # https://www.npmjs.com/package/mjml
   util_install_npm "mjml"
 
-  # https://pi.dev/
-  util_install_npm "pi" "@earendil-works/pi-coding-agent" "--ignore-scripts"
-
   # https://paseo.sh/docs#server--cli
   util_install_npm "paseo" "@getpaseo/cli"
 
@@ -2397,6 +2394,26 @@ install_litestream_bash(){
 
 }
 
+# https://docs.pi.dev/latest/quickstart#1-install-pi
+# Npm installation deprecated as we got a warning: This npm installation of pi does not pin its dependencies.
+install_pi_agent_bash(){
+
+  if util_command_exists pi; then
+      echo "pi founds"
+      return
+  fi
+  if [ "$CHEZMOI_OS" == "windows" ]; then
+    echo "pi installation on Windows not yet done"
+    return 1
+  fi
+  echo "pi installation"
+  # installing still in home/linuxbrew/.linuxbrew/bin
+  # but with pinned dependencies ???
+  curl -fsSL https://pi.dev/install.sh | sh
+  echo "pi installed"
+
+}
+
 # Install via a bash script
 main_bash() {
 
@@ -2416,6 +2433,9 @@ main_bash() {
 
   # Install Litestream
   install_litestream_bash
+
+  # Install pi
+  install_pi_agent_bash
 
 }
 
