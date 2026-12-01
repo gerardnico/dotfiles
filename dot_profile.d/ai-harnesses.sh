@@ -26,11 +26,11 @@ ensure_symlink() {
 }
 
 # Aitm
-export AITM_AGENT_DEFAULT_MODEL="deepseek/deepseek-v4.1-flash"
+export AITM_AGENT_DEFAULT_MODEL="deepseek/deepseek-v4.1-flash-1017"
 export AITM_STATE_DIR="$HOME/code/gerardnico/aitm/.aitm"
-export AITM_SKILLS_DIR="$HOME/code/gerardnico/agent-skills/skills"
-export AITM_AGENT_MD="$HOME/.agents/AGENTS.md"
-export AITM_USE_SERVICE=1
+export AITM_AGENTS_DIR="$HOME/code/gerardnico/dotagents/agents"
+export AITM_SKILLS_DIR="$HOME/code/gerardnico/dotagents/skills"
+# export AITM_USE_SERVICE=1
 
 # Claude
 # to see the sessions, no env as for pi unfortunately
@@ -39,7 +39,6 @@ export CLAUDE_CONFIG_DIR="$AITM_STATE_DIR/.claude"
 # https://code.claude.com/docs/en/agent-sdk/modifying-system-prompts#context-claude-code-adds-outside-the-system-prompt
 export CLAUDE_CODE_DISABLE_GIT_INSTRUCTIONS="1"
 export CLAUDE_CODE_MAX_CONTEXT_TOKENS=1000000
-ensure_symlink "$AITM_AGENT_MD" "$CLAUDE_CONFIG_DIR/CLAUDE.md"
 ensure_symlink "$AITM_SKILLS_DIR" "$CLAUDE_CONFIG_DIR/skills"
 
 # Pi Agent
@@ -50,16 +49,19 @@ ensure_symlink "$AITM_SKILLS_DIR" "$PI_CODING_AGENT_DIR/skills"
 # Aider
 # The AGENTS.md is in the read property of the configuration file
 export AIDER_CACHE_PROMPTS=true
-export AIDER_MODEL=openrouter/deepseek/deepseek-v4.1-flash  # main model (same as --model)
-export AIDER_WEAK_MODEL=openrouter/deepseek/deepseek-v4.1-flash # commit messages, summaries
-export AIDER_EDITOR_MODEL=openrouter/deepseek/deepseek-v4.1-flash # for architect mode
+export AIDER_MODEL="openrouter/${AITM_AGENT_DEFAULT_MODEL}"  # main model (same as --model)
+export AIDER_WEAK_MODEL="$AIDER_MODEL" # commit messages, summaries
+export AIDER_EDITOR_MODEL="$AITM_AGENT_DEFAULT_MODEL" # for architect mode
 
-# Other harness
-ensure_symlink "$AITM_AGENT_MD" "$HOME/.config/opencode/AGENTS.md"
-ensure_symlink "$AITM_AGENT_MD" "$HOME/.codex/AGENTS.md"
-ensure_symlink "$AITM_AGENT_MD" "$HOME/.gemini/GEMINI.md"
-ensure_symlink "$AITM_AGENT_MD" "$HOME/.cursor/rules/main.mdc"
-ensure_symlink "$AITM_AGENT_MD" "$HOME/.copilot/copilot-instructions.md"
+# Agents.md
+# export AITM_AGENT_MD="$HOME/.agents/AGENTS.md"
+#ensure_symlink "$AITM_AGENT_MD" "$CLAUDE_CONFIG_DIR/CLAUDE.md"
+#ensure_symlink "$AITM_AGENT_MD" "$HOME/.config/opencode/AGENTS.md"
+#ensure_symlink "$AITM_AGENT_MD" "$HOME/.codex/AGENTS.md"
+#ensure_symlink "$AITM_AGENT_MD" "$HOME/.gemini/GEMINI.md"
+# mdc = Markdown Cursor. Only a Markdown file with frontmatter, : (https://content.nuxt.com/docs/files/markdown#mdc-syntax)
+#ensure_symlink "$AITM_AGENT_MD" "$HOME/.cursor/rules/main.mdc"
+#ensure_symlink "$AITM_AGENT_MD" "$HOME/.copilot/copilot-instructions.md"
 
 # Api Key, the keys should be set by project
 # where provider is openai/claude/openrouter
