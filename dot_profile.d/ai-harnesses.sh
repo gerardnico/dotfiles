@@ -28,8 +28,8 @@ ensure_symlink() {
 # Aitm
 export AITM_AGENT_DEFAULT_MODEL="deepseek/deepseek-v4.1-flash-1017"
 export AITM_STATE_DIR="$HOME/code/gerardnico/aitm/.aitm"
-export AITM_AGENTS_DIR="$HOME/code/gerardnico/dotagents/agents"
-export AITM_SKILLS_DIR="$HOME/code/gerardnico/dotagents/skills"
+export AITM_AGENTS_DIR="$HOME/code/gerardnico/dotagents"
+export AITM_SKILLS_DIR="$AITM_AGENTS_DIR/skills"
 # export AITM_USE_SERVICE=1
 
 # Claude
@@ -43,7 +43,7 @@ ensure_symlink "$AITM_SKILLS_DIR" "$CLAUDE_CONFIG_DIR/skills"
 
 # Pi Agent
 # export PI_CODING_AGENT_SESSION_DIR="$AITM_BASE_DIR/pi-sessions"
-export PI_CODING_AGENT_DIR="$AITM_STATE_DIR/pi-agent"
+export PI_CODING_AGENT_DIR="$AITM_AGENTS_DIR/harness/pi"
 ensure_symlink "$AITM_SKILLS_DIR" "$PI_CODING_AGENT_DIR/skills"
 
 # Aider
