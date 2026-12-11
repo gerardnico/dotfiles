@@ -40,8 +40,11 @@ SRC="$TMP/sshd_config"
 sudo mkdir -p /run/sshd
 sudo chmod 0755 /run/sshd
 
+# The ip of the server (ie where sshd run)
+PC_OWN_LAN_IP="192.168.145.3"
+
 # The Quoted delimiter (<<'EOF') will not expand $ or backticks inside the config.
-cat <<'EOF' | tee "$SRC"
+cat << EOF | tee "$SRC"
 Include /etc/ssh/sshd_config.d/*.conf
 
 Port 22
@@ -53,9 +56,11 @@ UsePAM yes
 X11Forwarding no
 AllowUsers admin
 
-# Listen only for local connection
+# Listen for local connection
 ListenAddress 127.0.0.1
 ListenAddress ::1
+# Listen on the wifi ip
+ListenAddress $PC_OWN_LAN_IP
 
 EOF
 

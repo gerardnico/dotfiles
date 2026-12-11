@@ -11,7 +11,8 @@ fi
 MODE=$(wslinfo --networking-mode)
 # mirrored does not work with IDEA
 if [ "$MODE" == "mirrored" ]; then
-  echo "!!!!!!!!!!!!!!!!!"
-  echo "WSL Error : Networking mode is mirrored"
-  echo "!!!!!!!!!!!!!!!!!"
+  echo "WSL: Networking mode is mirrored"
+#  echo "!!!!!!!!!!!!!!!!!"
+#  echo "WSL Error: Networking mode is mirrored"
+#  echo "!!!!!!!!!!!!!!!!!"
 fi

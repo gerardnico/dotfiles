@@ -49,7 +49,7 @@ cat << EOF | sudo tee "$WSL_CONFIG"
 # Not mirrored because we get
 # * bind error: java.net.BindException: Address already in use (Bind failed) without any process listening
 # * debug disconnection in Idea
-# networkingMode=mirrored
+networkingMode=mirrored
 # https://stackoverflow.com/questions/69926941/localhost-refused-to-connect-on-wsl2-when-accessed-via-https-localhost8000-b
 # kernelCommandLine=ipv6.disable=1
 [experimental]
@@ -57,5 +57,3 @@ cat << EOF | sudo tee "$WSL_CONFIG"
 
 
 EOF
-
-
