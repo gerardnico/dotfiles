@@ -52,6 +52,7 @@ main_local_script() {
   util_install_local_bin "$HOME/shims/local/git" "git"
   util_install_local_bin "$HOME/shims/local/paseo" "paseo"
   util_install_local_bin "$HOME/shims/local/pass" "pass"
+  util_install_local_bin "$HOME/shims/local/transcribe" "transcribe"
 
 
   # chezmoi apply wrapper

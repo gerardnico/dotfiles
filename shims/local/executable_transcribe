@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+# Aitm Wrapper script to inject env
+
+TRANSCRIBE_PATH=${TRANSCRIBE_PATH:-"$HOME/.virtualenvs/transcribe/bin/transcribe"}
+if ! [ -f "$TRANSCRIBE_PATH" ]; then
+  echo "Transcribe not found at $TRANSCRIBE_PATH."
+  echo "Possible Solutions: Transcribe is not installed in the venv"
+  echo "Possible Solutions: Set the TRANSCRIBE_PATH env to another path"
+  exit 1
+fi
+
+export TRANSCRIBE_YOUTUBE_PROXY
+TRANSCRIBE_YOUTUBE_PROXY="$(pass vault/transcribe/proxy)"
+
+"$TRANSCRIBE_PATH" "$@"
