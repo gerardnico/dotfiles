@@ -26,7 +26,7 @@ ensure_symlink() {
 }
 
 # Aitm
-export AITM_AGENT_DEFAULT_MODEL="deepseek/deepseek-v4.1-flash-1017"
+export AITM_AGENT_DEFAULT_MODEL="deepseek/deepseek-v4.1-flash-1214"
 export AITM_STATE_DIR="$HOME/code/gerardnico/aitm/.aitm"
 export AITM_AGENTS_DIR="$HOME/code/gerardnico/dotagents"
 export AITM_SKILLS_DIR="$AITM_AGENTS_DIR/skills"
