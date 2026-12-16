@@ -8,6 +8,6 @@ fi
 
 # Our shims
 # idempotent (why for whatever reason, idea calls profile 2 times when starting its terminal)
-if [ -d "$HOME/shims" ] && [[ ":$PATH:" != *":$HOME/shims:"* ]]; then
-    export PATH="$HOME/shims:$PATH"
+if [ -d "$HOME/shims/bin" ] && [[ ":$PATH:" != *":$HOME/shims/bin:"* ]]; then
+    export PATH="$HOME/shims/bin:$PATH"
 fi
