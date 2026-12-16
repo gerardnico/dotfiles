@@ -2165,6 +2165,9 @@ main_brew() {
   # to create collage for melissa
   util_install_brew "magick" "imagemagick"
 
+  # hunk for diff review
+  util_install_brew "hunk"
+
   # typst
   # https://typst.app/open-source/#download
   # https://formulae.brew.sh/formula/typst

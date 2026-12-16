@@ -22,3 +22,7 @@ On a PowerShell admin console
 New-NetFirewallHyperVRule -Name "WSL-SSH" -DisplayName "WSL SSH" -Direction Inbound -VMCreatorId '{40E0AC32-46A5-438A-A0B2-2B479E8F2E90}' -Protocol TCP -LocalPorts 22 -Action Allow
 New-NetFirewallRule -DisplayName "WSL SSH (LAN)" -Direction Inbound -Protocol TCP -LocalPort 22 -Action Allow -RemoteAddress LocalSubnet -Profile Private
 ```
+
+### Herdr Auto-tab
+
+See [](herdr-app-auto-tabs.md)
