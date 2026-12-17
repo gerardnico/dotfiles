@@ -1,4 +1,5 @@
-#!/usr/bin/env bash
+#!/usr/bin/env /usr/bin/bash
+# /usr/bin/bash to not load a bash shim
 set -Eeuo pipefail
 # Git wrapper to be called by Idea to get the environment to have
 # * ssh key working (ssh agent)
