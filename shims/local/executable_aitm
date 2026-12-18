@@ -15,5 +15,7 @@ export OPENROUTER_API_KEY
 OPENROUTER_API_KEY=$(pass "gerardnico/openrouter/api-key")
 export MISTRAL_API_KEY
 MISTRAL_API_KEY=$(pass "gerardnico/mistral/api-key")
+export TAVILY_API_KEY
+TAVILY_API_KEY=$(pass "gerardnico/tavily/api-key")
 
 "$AITM_PATH" "$@"
