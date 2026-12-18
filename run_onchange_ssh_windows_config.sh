@@ -22,6 +22,9 @@ fi
 # Hardcoded
 USER_HOME=/mnt/c/Users/ngera
 
+SSH_DIR="$USER_HOME/.ssh"
+mkdir -p "$SSH_DIR"
+
 # Path of the identify file from the user home
 IDENTITY_FILE_RELATIVE_PATH=".ssh/wsl_id_rsa"
 
@@ -33,7 +36,7 @@ if [ ! -f "$IDENTITY_FILE_WINDOWS" ]; then
 fi
 
 # Create the ssh config file
-SSH_CONFIG_WINDOWS=$USER_HOME/.ssh/config
+SSH_CONFIG_WINDOWS=$SSH_DIR/config
 echo "$SCRIPT_NAME - Creating file $SSH_CONFIG_WINDOWS"
 # We use `tee` to be able to use sudo
 # We could use `> /dev/null` to not see the output on the terminal

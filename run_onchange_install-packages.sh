@@ -493,6 +493,9 @@ install_vault_apt(){
   fi
   echo "vault installation"
 
+  # argh gpg should be also installed on root?
+  echo "vault installation - gpg on root mandatory"
+  return
   wget --quiet -O- https://apt.releases.hashicorp.com/gpg | sudo gpg --dearmor -o /usr/share/keyrings/hashicorp-archive-keyring.gpg
 
   if [ ! -x "$(command -v lsb_release)" ]; then
@@ -504,6 +507,7 @@ install_vault_apt(){
   echo "vault installed"
 
 }
+
 # https://sdkman.io/install
 install_sdkman() {
   # sdk man is a bash function and is not yet loaded
@@ -1100,6 +1104,24 @@ util_install_brew() {
 
 }
 
+# Install from apt
+util_install_apt() {
+  COMMAND=${1}
+  PACKAGE=${2:-${1}}
+  if util_command_exists "${COMMAND}"; then
+    echo "${COMMAND} found"
+    return
+  fi
+  if [ "$CHEZMOI_OS" == "windows" ]; then
+    echo "Not yet done $COMMAND installation on windows"
+    return
+  fi
+  echo "Installing $COMMAND with apt $PACKAGE"
+  sudo apt install "$PACKAGE"
+  echo "$COMMAND installed"
+
+}
+
 # sudo apt install pinentry-gnome3
 install_gpg_pinentry() {
 
@@ -1326,21 +1348,6 @@ install_go_json_to_yaml() {
 
 }
 
-
-# https://github.com/hetznercloud/cli/releases/
-# brew is supported https://github.com/hetznercloud/cli/blob/main/docs/tutorials/setup-hcloud-cli.md#15-installation-using-homebrew
-install_hcloud_brew() {
-
-  local BINARY="hcloud"
-
-  if util_command_exists "$BINARY"; then
-    echo "$BINARY is already installed"
-    return
-  fi
-
-  util_install_brew BINARY
-
-}
 
 
 # https://github.com/google/go-jsonnet
@@ -2229,7 +2236,9 @@ main_brew() {
   install_deno_brew
 
   # Install hcloud
-  install_hcloud_brew
+  # https://github.com/hetznercloud/cli/releases/
+  # brew is supported https://github.com/hetznercloud/cli/blob/main/docs/tutorials/setup-hcloud-cli.md#15-installation-using-homebrew
+  util_install_brew hcloud
 
   # Install try
   # https://github.com/tobi/try#homebrew
@@ -2246,11 +2255,23 @@ main_brew() {
   # it installs rustc and cargo
   util_install_brew cargo rust
 
+  # brew is supported as seen here: https://github.com/benbjohnson/litestream/releases
+  # https://litestream.io/install/linux/
+  brew trust --formula benbjohnson/litestream/litestream
+  brew tap benbjohnson/litestream
+  util_install_brew litestream
+
 }
 
-# Package Manager or just file
 
+# Package Manager or just file
 main_os_packager_apt() {
+
+  # wget needed to download
+  util_install_apt wget
+
+  # Ssh
+  util_install_apt sshd openssh-server
 
   # install Zenity
   # the default for our ssh askpass program
@@ -2366,34 +2387,7 @@ main_node_npm() {
   util_install_npm "mjml"
 
   # https://paseo.sh/docs#server--cli
-  util_install_npm "paseo" "@getpaseo/cli"
-
-}
-
-# brew is supported as seen here: https://github.com/benbjohnson/litestream/releases
-# https://litestream.io/install/linux/
-install_litestream_bash(){
-  if util_command_exists litestream; then
-      echo "litestream founds"
-      return
-  fi
-  if [ "$CHEZMOI_OS" == "windows" ]; then
-    echo "litestream installation on Windows not yet done"
-    return 1
-  fi
-  echo "litestream installation"
-  brew tap benbjohnson/litestream
-  brew install litestream
-#  local INSTALL_DIR=/tmp/litestream-install
-#  mkdir -p $INSTALL_DIR
-#  (
-#    mkdir -p $INSTALL_DIR
-#    cd $INSTALL_DIR
-#    wget https://github.com/benbjohnson/litestream/releases/download/v0.5.8/litestream-0.5.8-linux-x86_64.deb
-#    sudo dpkg -i litestream-0.5.8-linux-x86_64.deb
-#    rm -rf $INSTALL_DIR
-#  )
-  echo "litestream installed"
+  # util_install_npm "paseo" "@getpaseo/cli"
 
 }
 
@@ -2433,9 +2427,6 @@ main_bash() {
 
   # Install Sprite
   install_sprite_bash
-
-  # Install Litestream
-  install_litestream_bash
 
   # Install pi
   install_pi_agent_bash
