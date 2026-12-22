@@ -1039,7 +1039,7 @@ install_gpg() {
   # sudo apt -y remove gpg gpg-agent
   # sudo apt -y install gnupg2 gnupg-agent
 
-  # Note brew pass installation require gpg with brew
+  # Note the brew installation of pass require gpg
   # so we get it already normally
   brew install gpg
 
@@ -1122,7 +1122,11 @@ util_install_apt() {
 
 }
 
-# sudo apt install pinentry-gnome3
+# pinentry for gpg
+# The program pinentry-qt is in the gpg configuration
+# and works on all surface (terminal and X11 windows)
+# for any error, such as no pinentry found:
+# restart the agent with: gpgconf --kill gpg-agent
 install_gpg_pinentry() {
 
   if [ "$CHEZMOI_OS" == "windows" ]; then
@@ -1130,6 +1134,7 @@ install_gpg_pinentry() {
     return
   fi
 
+  # pinentry-qt for windows gui
   if ! util_command_exists pinentry-qt; then
     echo "Installing pinentry-qt"
     sudo apt -y install pinentry-qt
