@@ -27,14 +27,14 @@ ensure_symlink() {
 
 # Aitm
 export AITM_AGENT_DEFAULT_MODEL="deepseek/deepseek-v4.1-flash-1214"
-export AITM_STATE_DIR="$HOME/code/gerardnico/aitm/.aitm"
 export AITM_AGENTS_DIR="$HOME/code/gerardnico/dotagents"
 export AITM_SKILLS_DIR="$AITM_AGENTS_DIR/skills"
 # export AITM_USE_SERVICE=1
 
 # Claude
 # to see the sessions, no env as for pi unfortunately
-export CLAUDE_CONFIG_DIR="$AITM_STATE_DIR/.claude"
+AITM_GERARDNICO_STATE_DIR="$HOME/code/gerardnico/aitm/.aitm"
+export CLAUDE_CONFIG_DIR="$AITM_GERARDNICO_STATE_DIR/.claude"
 # No git information by default
 # https://code.claude.com/docs/en/agent-sdk/modifying-system-prompts#context-claude-code-adds-outside-the-system-prompt
 export CLAUDE_CODE_DISABLE_GIT_INSTRUCTIONS="1"
