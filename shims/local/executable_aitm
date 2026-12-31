@@ -18,4 +18,14 @@ MISTRAL_API_KEY=$(pass "gerardnico/mistral/api-key")
 export TAVILY_API_KEY
 TAVILY_API_KEY=$(pass "gerardnico/tavily/api-key")
 
+# in bwrap sandboxing, we use
+# Error: (fff): Failed to open frecency/history database (Failed to init frecency db: Failed to start read transaction for frecency database:
+# Resource temporarily unavailable (os error 11)). Continuing without frecency persistence.
+project_dir=$(git rev-parse --show-toplevel 2>/dev/null) || project_dir=$PWD
+project_name=$(basename "$project_dir")
+export FFF_FRECENCY_DB
+FFF_FRECENCY_DB="$PI_CODING_AGENT_DIR/fff/frecency-$project_name"
+export FFF_HISTORY_DB
+FFF_HISTORY_DB="$PI_CODING_AGENT_DIR/fff/history-$project_name"
+
 "$AITM_PATH" "$@"
